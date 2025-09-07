@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Goal List{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6 text-center">Goal List</h1>
+<table class="min-w-full bg-white border border-gray-300">
+    <thead>
+        <tr>
+            <th class="py-2 px-4 border-b">Name</th>
+            <th class="py-2 px-4 border-b">Target Amount</th>
+            <th class="py-2 px-4 border-b">Current Amount</th>
+            <th class="py-2 px-4 border-b">Deadline</th>
+            <th class="py-2 px-4 border-b">Progress</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for goal in goals %}
+  <tr>
+    <td>{{ goal.name }}</td>
+    <td>{{ goal.target_amount }}</td>
+    <td>{{ goal.deadline }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+      <td colspan="5" class="py-2 px-4 border-b text-center">No goals found.</td>
+  </tr>
+  {% endfor %}
+    </tbody>
+</table>
+<div class="mt-4 text-center">
+    <p class="text-gray-600">
+        Return to <a href="{% url 'dashboard' %}" class="text-blue-500 hover:underline">Dashboard</a>
+    </p>
+</div>
+{% endblock %}

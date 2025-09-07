@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>{% block title %}{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="border-gray-300">
+    {% if user.is_authenticated %}
+    <nav class="bg-blue-500 p-6 text-white flex items-center space-x-6">
+        <a href="{% url 'dashboard' %}" class="hover:underline">Dashboard</a>
+        <a href="{% url 'transaction_add' %}" class="hover:underline">Add Transaction</a>
+        <a href="{% url 'transaction_list' %}" class="hover:underline">View Transactions</a>
+        <a href="{% url 'goal_add' %}" class="hover:underline">Add Goal</a>
+
+        <!-- Logout -->
+        <form id="logout-form" method="post" action="{% url 'logout' %}" class="hidden">
+            {% csrf_token %}
+        </form>
+        <a href="{% url 'logout' %}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="hover:underline">
+            Logout
+        </a>
+    </nav>
+    {% else %}
+    <nav class="bg-blue-500 p-6 text-white flex items-center space-x-6">
+        <a href="{% url 'login' %}" class="hover:underline">Login</a>
+        <a href="{% url 'register' %}" class="hover:underline">Register</a>
+    </nav>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

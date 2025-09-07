@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Transaction Form{% endblock %}
+{% block content %}
+<div class="text-center mt-10">
+    <p class="text-gray-600">Please fill out the form below to add a new transaction.</p>
+    
+    <form method="post" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md space-y-4">
+        {% csrf_token %}
+        
+        <!-- Title -->
+        <div>
+            <label for="id_title" class="block text-gray-700 font-bold mb-2">Title:</label>
+            <input type="text" name="title" id="id_title" class="w-full border border-gray-300 p-2 rounded" required>
+        </div>
+
+        <!-- Transaction Type Field -->
+        <div>
+            <label for="id_transaction_type" class="block text-gray-700 font-bold mb-2">Transaction Type:</label>
+            <select name="transaction_type" id="id_transaction_type" class="w-full border border-gray-300 p-2 rounded">
+                <option value="income" {% if form.transaction_type.value == "income" %}selected{% endif %}>Income</option>
+                <option value="expense" {% if form.transaction_type.value == "expense" %}selected{% endif %}>Expense</option>   
+            </select>
+        </div>
+
+        <!-- Transaction Amount Field -->
+        <div>
+            <label for="id_amount" class="block text-gray-700 font-bold mb-2">Transaction Amount:</label>
+            <input type="number" name="amount" id="id_amount" class="w-full border border-gray-300 p-2 rounded" required>
+        </div>
+
+        <!-- Transaction Date Field -->
+        <div>
+            <label for="id_date" class="block text-gray-700 font-bold mb-2">Transaction Date:</label>
+            <input type="date" name="date" id="id_date" class="w-full border border-gray-300 p-2 rounded" required>
+        </div> 
+
+        <!-- Category Field (Optional) -->
+        <div class="mb-4">
+            <label for="id_category" class="block text-gray-700 font-bold mb-2">Category (optional):</label>
+            <select name="category" id="id_category" class="w-full border border-gray-300 p-2 rounded">
+                <option value="" {% if not form.category.value %}selected{% endif %}>-- Select (optional) --</option>
+                <option value="food" {% if form.category.value == "food" %}selected{% endif %}>Food</option>
+                <option value="transportation" {% if form.category.value == "transportation" %}selected{% endif %}>Transportation</option>
+                <option value="utilities" {% if form.category.value == "utilities" %}selected{% endif %}>Utilities</option>
+                <option value="entertainment" {% if form.category.value == "entertainment" %}selected{% endif %}>Entertainment</option>
+                <option value="health" {% if form.category.value == "health" %}selected{% endif %}>Health</option>
+                <option value="other" {% if form.category.value == "other" %}selected{% endif %}>Other</option>     
+            </select>
+        </div>  
+
+        <!-- Description Field (Optional) -->
+        <div>
+            <label for="id_description" class="block text-gray-700 font-bold mb-2">Description (optional):</label>
+            <input type="text" name="description" id="id_description" class="w-full border border-gray-300 p-2 rounded">
+        </div>  
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded hover:bg-blue-600">
+            Submit
+        </button>
+    </form>
+
+    <div class="mt-4 text-center">
+        <p class="text-gray-600">
+            Return to <a href="{% url 'dashboard' %}" class="text-blue-500 hover:underline">Dashboard</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

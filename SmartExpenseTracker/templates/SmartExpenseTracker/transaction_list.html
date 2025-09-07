@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Transaction List{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6 text-center">Transaction List</h1>
+<table class="min-w-full bg-white border border-gray-300">
+    <thead>
+        <tr>
+            <th class="py-2 px-4 border-b">Title</th>
+            <th class="py-2 px-4 border-b">Amount</th>
+            <th class="py-2 px-4 border-b">Type</th>
+            <th class="py-2 px-4 border-b">Date</th>
+            <th class="py-2 px-4 border-b">Category</th>
+            <th class="py-2 px-4 border-b">Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transaction in transactions %}
+        <tr>
+            <td class="py-2 px-4 border-b">{{ transaction.title }}</td>
+            <td class="py-2 px-4 border-b">{{ transaction.amount }}</td>
+            <td class="py-2 px-4 border-b">{{ transaction.transaction_type }}</td>
+            <td class="py-2 px-4 border-b">{{ transaction.date }}</td>
+            <td class="py-2 px-4 border-b">{{ transaction.category|default:"-" }}</td>
+            <td class="py-2 px-4 border-b">{{ transaction.description|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="py-2 px-4 border-b text-center">No transactions found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="mt-4 text-center">
+    <p class="text-gray-600">
+        Return to <a href="{% url 'dashboard' %}" class="text-blue-500 hover:underline">Dashboard</a>
+    </p>
+</div>
+{% endblock %}
